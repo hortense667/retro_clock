@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Retro Game Clock</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    padding: 10px;
+    background: #08080c;
+    color: #eef;
+    font-family: Consolas, Menlo, Monaco, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 440px;
+    overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 420px;
+    height: 420px;
+  }
+  #clockCanvas {
+    width: 420px;
+    height: 420px;
+    display: block;
+    cursor: pointer;
+  }
+  .controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    width: 100%;
+    justify-content: center;
+  }
+  button {
+    background: #1b1e2b;
+    color: #f4f4ff;
+    border: 1px solid #444b66;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover { background: #2d334a; }
+  button.active {
+    background: #d97706;
+    border-color: #fbbf24;
+    color: #000;
+  }
+  /* 画面アイコン付きメニュー（オーバーレイ） */
+  #menuOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 10, 18, 0.94);
+    border-radius: 50%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 28px;
+    z-index: 10;
+  }
+  #menuOverlay.open { display: flex; }
+  .menu-title {
+    font-size: 12px;
+    color: #fde047;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-height: 295px;
+    overflow-y: auto;
+    padding: 4px 8px;
+  }
+  .menu-grid::-webkit-scrollbar { width: 5px; }
+  .menu-grid::-webkit-scrollbar-thumb { background: #444b66; border-radius: 4px; }
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #151824;
+    border: 1px solid #333a52;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+  }
+  .menu-item:hover { border-color: #fbbf24; background: #22273b; }
+  .menu-item.selected { border-color: #ff692d; box-shadow: 0 0 8px rgba(255,105,45,0.6); }
+  .menu-item canvas {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #000;
+    margin-bottom: 4px;
+  }
+  .menu-item span {
+    font-size: 9px;
+    color: #e2e8f0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 86px;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="clockCanvas" width="480" height="480" title="クリックで次のゲームへ"></canvas>
+    <div id="menuOverlay">
+      <div class="menu-title">SELECT GAME</div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="btnMode" class="active">AUTO (1m)</button>
+    <button id="btnShuffle">SHUFFLE</button>
+    <button id="btnMenu">MENU</button>
+    <button id="btnPopout">別窓常駐</button>
+  </div>
+  <script src="clock.js"></script>
+</body>
+</html>
