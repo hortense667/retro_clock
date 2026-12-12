@@ -2,9 +2,19 @@
   "manifest_version": 3,
   "name": "Retro Game Clock 100",
   "version": "1.0.0",
-  "description": "レトロゲーム風ジェネレーティブアートのアナログ時計",
+  "description": "100種類のレトロゲーム風ジェネレーティブアートが動くアナログ時計",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Retro Game Clock"
+    "default_title": "Retro Game Clock 100",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
   }
 }
