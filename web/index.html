@@ -21,7 +21,7 @@
 <dialog id="list"><div class="top"><strong>文字盤一覧</strong><button id="filter">☆ お気に入り</button><button data-close>閉じる</button></div>
 <div id="grid"></div></dialog>
 <dialog id="settings"><div class="top"><strong>アラーム</strong><button data-close>閉じる</button></div>
-<p class="warn">Web版は画面を表示している間の簡易アラームです。画面ロックやタブの切り替えで止まることがあります。起床には端末の時計アプリを使ってください。</p>
+<p class="warn">Web版は画面を表示している間の簡易アラームです。画面ロックやタブの切り替えで止まることがあります。起床には端末の時計アプリか、<a href="https://github.com/hortense667/retro_clock/releases/latest" target="_blank" rel="noopener">Android 版</a>を使ってください。</p>
 <form id="form"><label>毎日 <input type="time" id="at" required value="07:00"></label>
 <label>音色 <select id="tone"></select><button type="button" id="test">試聴</button></label>
 <label>音量 <input type="range" id="vol" min="1" max="100"></label>
@@ -33,7 +33,13 @@
 <p>「テーマ」で画面の配色を変更できます。時計の円の中は元の色で表示します。</p><p>文字盤をタップすると次へ。左右のスワイプでも切り替わります。☆でお気に入りに登録できます。</p>
 <p>自動切替は毎分、次の文字盤に進みます。全画面表示では左上の「戻る」か Esc で操作パネルに戻れます。</p>
 <p>常時点灯には対応ブラウザが必要です。アラーム音を使うには、毎回「保存してオン」を押してください。消灯中の鳴動は保証できません。</p>
-<p>Chromeのメニューからホーム画面へ追加できます。設定はこのブラウザに保存します。</p><small>HG3BJ Lab.　/　WEB 0.3.0</small></dialog>
+<p>Chromeのメニューからホーム画面へ追加できます。設定はこのブラウザに保存します。</p>
+<h3>ほかの版</h3><ul class="links">
+<li><a href="https://github.com/hortense667/retro_clock/releases/latest" target="_blank" rel="noopener">Android アプリ</a><span>画面ロック中もアラームが鳴ります（APK）</span></li>
+<li><a href="https://github.com/hortense667/retro_clock/releases/latest" target="_blank" rel="noopener">Chrome / Edge 拡張機能</a><span>ツールバーからすぐ開けます</span></li>
+<li><a href="https://github.com/hortense667/retro_clock/tree/main/tab5" target="_blank" rel="noopener">M5Stack Tab5</a><span>専用の置き時計として使えます</span></li>
+<li><a href="https://github.com/hortense667/retro_clock" target="_blank" rel="noopener">ソースコード（GitHub）</a><span>インストール方法もこちら</span></li>
+</ul><small>HG3BJ Lab.　/　WEB 0.3.0</small></dialog>
 <dialog id="ring"><h2>アラーム</h2><strong id="ringTime"></strong><div class="actions"><button id="snooze"></button><button id="stop" class="hot">停止</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="games.js"></script><script src="render.js"></script><script src="platform.js"></script><script src="themes.js"></script><script src="main.js"></script>
