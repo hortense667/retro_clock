@@ -57,6 +57,7 @@ function gallery(){
 }
 $('gallery').onclick=()=>{gallery();$('list').showModal()};$('filter').onclick=()=>{onlyStars=!onlyStars;gallery()};
 $('help').onclick=()=>$('about').showModal();
+$('others').onclick=()=>{$('about').showModal();$('otherVersions').scrollIntoView({block:'start'})};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('full').onclick=async()=>{document.body.classList.add('solo');try{await document.documentElement.requestFullscreen()}catch(e){}};
 $('exit').onclick=()=>{document.body.classList.remove('solo');if(document.fullscreenElement)document.exitFullscreen()};
