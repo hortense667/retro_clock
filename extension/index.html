@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101317"><title>Retro Game Clock 100</title>
+<link rel="icon" href="icon192.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<section id="stage"><button id="face" aria-label="次の文字盤"><canvas id="dial" width="960" height="960"></canvas></button>
+<button id="exit" aria-label="操作パネルに戻る">↙ 戻る</button></section>
+<section id="panel">
+<header><i></i><strong>RETRO GAME CLOCK</strong><b>100</b><button id="themeButton">テーマ</button><button id="help" aria-label="使い方">?</button></header>
+<div class="display"><div class="meta"><span id="day"></span><span id="battery"></span></div>
+<canvas id="digital" width="804" height="166" role="img" aria-label="現在時刻"></canvas>
+<button id="alarm"><span>♬　アラーム</span><b id="alarmLabel">OFF</b> ›</button></div>
+<div class="title"><span id="number"></span><strong id="title"></strong><button id="star" aria-label="お気に入り">☆</button></div>
+<div class="keys">
+<button id="prev" aria-label="前へ">◀</button><button id="gallery">▦　文字盤一覧</button><button id="next" aria-label="次へ">▶</button>
+</div>
+<div class="tools"><button id="auto">自動切替</button><button id="shuffle">シャッフル</button><button id="awake">常時点灯</button><button id="full">全画面</button></div>
+</section></main>
+<dialog id="themes" aria-label="カラーテーマ"><div class="top"><strong>カラーテーマ</strong><button data-close>閉じる</button></div><div id="swatches"></div></dialog>
+<dialog id="list"><div class="top"><strong>文字盤一覧</strong><button id="filter">☆ お気に入り</button><button data-close>閉じる</button></div>
+<div id="grid"></div></dialog>
+<dialog id="settings"><div class="top"><strong>アラーム</strong><button data-close>閉じる</button></div>
+<p class="warn">拡張版は画面を表示している間の簡易アラームです。画面ロックやタブの切り替えで止まることがあります。起床には端末の時計アプリを使ってください。</p>
+<form id="form"><label>毎日 <input type="time" id="at" required value="07:00"></label>
+<label>音色 <select id="tone"></select><button type="button" id="test">試聴</button></label>
+<label>音量 <input type="range" id="vol" min="1" max="100"></label>
+<label>スヌーズ <select id="interval"></select></label>
+<label>鳴動回数（初回含む）<select id="rings"></select></label>
+<label>スヌーズごとに音色を変える<input id="rotate" type="checkbox"></label>
+<div class="actions"><button type="button" id="disable">オフ</button><button class="hot">保存してオン</button></div></form></dialog>
+<dialog id="about"><div class="top"><strong>使い方</strong><button data-close>閉じる</button></div>
+<p>「テーマ」で画面の配色を変更できます。時計の円の中は元の色で表示します。</p><p>文字盤をタップすると次へ。左右のスワイプでも切り替わります。☆でお気に入りに登録できます。</p>
+<p>自動切替は毎分、次の文字盤に進みます。全画面表示では左上の「戻る」か Esc で操作パネルに戻れます。</p>
+<p>常時点灯には対応ブラウザが必要です。アラーム音を使うには、毎回「保存してオン」を押してください。消灯中の鳴動は保証できません。</p>
+<p>拡張アイコンから時計タブを開けます。設定は拡張機能内に保存します。</p><small>HG3BJ Lab.　/　EXTENSION 0.3.0</small></dialog>
+<dialog id="ring"><h2>アラーム</h2><strong id="ringTime"></strong><div class="actions"><button id="snooze"></button><button id="stop" class="hot">停止</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="games.js"></script><script src="render.js"></script><script src="platform.js"></script><script src="themes.js"></script><script src="main.js"></script>
+</body></html>

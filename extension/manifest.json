@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Retro Game Clock 100",
+  "version": "0.3.0",
+  "description": "100種類の動く文字盤と12色のテーマ。時計を専用タブで開きます。",
+  "action": {
+    "default_title": "時計を開く"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "open.js"
+  }
+}
